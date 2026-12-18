@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 /// <summary>
 /// 无 UI 的自动构建入口（供 GitHub Actions / GameCI 调用）：
 /// 1. 程序化创建一个空场景 Main.unity 并加入 Build Settings；
-/// 2. 应用 2D / WebGL 相关 PlayerSettings；
+/// 2. 应用 WebGL 相关 PlayerSettings；
 /// 3. 构建 WebGL 到 Builds/WebGL。
 /// 调用方式：Unity -batchmode -executeMethod AutoBuild.BuildWebGL
 /// </summary>
@@ -41,7 +41,7 @@ public static class AutoBuild
 
         // ---------- 2. 项目设置 ----------
         PlayerSettings.companyName = "nnn669";
-        PlayerSettings.productName = "Coin Catcher";
+        PlayerSettings.productName = "My Game";
         PlayerSettings.bundleVersion = "1.0.0";
         PlayerSettings.defaultScreenWidth = 960;
         PlayerSettings.defaultScreenHeight = 600;
