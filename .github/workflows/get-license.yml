@@ -1,0 +1,32 @@
+name: Get Unity Activation File (.alf)
+
+# 手动运行：在无人值守环境生成 Unity 手动激活文件 .alf。
+# 把下载到的 .alf 上传到 https://license.unity3d.com/manual （用 Unity 账号登录，选 Personal 免费版），
+# 即可下载 Unity_lic.ulf，把其完整文本填入仓库 Secret: UNITY_LICENSE。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  alf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Create manual activation file
+        run: |
+          mkdir -p out
+          docker run --rm -v "$PWD/out":/out -w /out \
+            unityci/editor:ubuntu-2022.3.62f1-base-4.0.0 \
+            unity-editor -batchmode -nographics -createManualActivationFile -logFile - || true
+          ls -la out
+          ls out/*.alf
+
+      - name: Upload .alf artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-activation-file
+          path: out/*.alf
+          retention-days: 7
